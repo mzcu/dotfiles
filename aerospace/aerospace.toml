@@ -1,0 +1,126 @@
+# AeroSpace window-management configuration.
+# Docs: https://nikitabobko.github.io/AeroSpace/guide
+# `alt` is the Option key on macOS. Alt+0 selects AeroSpace workspace 10.
+# Workspaces 1-9 prefer the Dell, then another secondary monitor, then main;
+# workspace 10 is assigned to the built-in display.
+# App rules place new windows on their assigned workspace and focus it.
+# Disable tiling temporarily: `aerospace enable off` (or use the menu bar).
+# Reload: `aerospace reload-config` or use the service-mode shortcut below.
+
+config-version = 2
+start-at-login = true
+after-startup-command = []
+default-root-container-layout = 'tiles'
+default-root-container-orientation = 'auto'
+accordion-padding = 30
+enable-normalization-flatten-containers = true
+enable-normalization-opposite-orientation-for-nested-containers = true
+automatically-unhide-macos-hidden-apps = true
+
+[workspace-to-monitor-force-assignment]
+1 = ['DELL U3219Q', 'secondary', 'main']
+2 = ['DELL U3219Q', 'secondary', 'main']
+3 = ['DELL U3219Q', 'secondary', 'main']
+4 = ['DELL U3219Q', 'secondary', 'main']
+5 = ['DELL U3219Q', 'secondary', 'main']
+6 = ['DELL U3219Q', 'secondary', 'main']
+7 = ['DELL U3219Q', 'secondary', 'main']
+8 = ['DELL U3219Q', 'secondary', 'main']
+9 = ['DELL U3219Q', 'secondary', 'main']
+10 = 'built-in'
+
+[gaps]
+inner.horizontal = 8
+inner.vertical   = 8
+outer.left = 8
+outer.right = 8
+outer.top = 8
+outer.bottom = 8
+
+[mode.main.binding]
+# --- Workspaces ---
+alt-0 = 'workspace 10'
+alt-1 = 'workspace 1'
+alt-2 = 'workspace 2'
+alt-3 = 'workspace 3'
+alt-4 = 'workspace 4'
+alt-5 = 'workspace 5'
+alt-6 = 'workspace 6'
+alt-7 = 'workspace 7'
+alt-8 = 'workspace 8'
+alt-9 = 'workspace 9'
+
+alt-shift-0 = 'move-node-to-workspace 10'
+alt-shift-1 = 'move-node-to-workspace 1'
+alt-shift-2 = 'move-node-to-workspace 2'
+alt-shift-3 = 'move-node-to-workspace 3'
+alt-shift-4 = 'move-node-to-workspace 4'
+alt-shift-5 = 'move-node-to-workspace 5'
+alt-shift-6 = 'move-node-to-workspace 6'
+alt-shift-7 = 'move-node-to-workspace 7'
+alt-shift-8 = 'move-node-to-workspace 8'
+alt-shift-9 = 'move-node-to-workspace 9'
+
+# --- Focus, move, and fullscreen ---
+alt-h = 'focus left'
+alt-j = 'focus down'
+alt-k = 'focus up'
+alt-l = 'focus right'
+
+alt-shift-h = 'move left'
+alt-shift-j = 'move down'
+alt-shift-k = 'move up'
+alt-shift-l = 'move right'
+
+alt-f = 'fullscreen'
+
+# --- Layout, resize, and workspace navigation ---
+alt-slash = 'layout tiles horizontal vertical'
+alt-comma = 'layout accordion horizontal vertical'
+alt-minus = 'resize smart -50'
+alt-equal = 'resize smart +50'
+alt-tab = 'workspace-back-and-forth'
+alt-r = 'mode resize'   # sticky resize mode, see [mode.resize.binding]
+
+# --- Multi-monitor ---
+alt-shift-tab = 'move-workspace-to-monitor --wrap-around next'
+
+# Service mode (config reload, reset)
+alt-shift-semicolon = 'mode service'
+
+[mode.service.binding]
+esc = ['reload-config', 'mode main']
+r = ['flatten-workspace-tree', 'mode main']          # reset layout
+f = ['layout floating tiling', 'mode main']          # toggle float for window
+backspace = ['close-all-windows-but-current', 'mode main']
+
+# --- Per-app workspace rules ---
+[[on-window-detected]]
+if.app-id = 'com.superlogical.rex'
+run = 'move-node-to-workspace --focus-follows-window 2'
+
+[[on-window-detected]]
+if.app-id = 'com.google.Chrome'
+run = 'move-node-to-workspace --focus-follows-window 3'
+
+[[on-window-detected]]
+if.app-id = 'com.microsoft.teams2'
+run = 'move-node-to-workspace --focus-follows-window 4'
+
+[[on-window-detected]]
+if.app-id = 'com.microsoft.Outlook'
+run = 'move-node-to-workspace --focus-follows-window 4'
+
+[[on-window-detected]]
+if.app-id = 'com.spotify.client'
+run = 'move-node-to-workspace --focus-follows-window 6'
+
+# --- Resize mode (Alt+R to enter; Esc or Enter to leave) ---
+[mode.resize.binding]
+h = 'resize width -50'
+l = 'resize width +50'
+j = 'resize height +50'
+k = 'resize height -50'
+b = 'balance-sizes'
+esc = 'mode main'
+enter = 'mode main'

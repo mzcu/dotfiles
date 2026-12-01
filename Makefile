@@ -8,7 +8,7 @@ ifeq ($(OS),Linux)
 LINUX := true
 endif
 
-install: install-xmonad install-bashrc install-vim install-ideavim install-readline install-tmux install-rex
+install: install-xmonad install-bashrc install-vim install-ideavim install-readline install-tmux install-rex install-aerospace
 
 XMONAD_HOME := ~/.config/xmonad
 
@@ -66,6 +66,13 @@ install-rex:
 	mkdir -p ~/.config/rex
 	ln -sf `pwd`/rex/init.lua ~/.config/rex/init.lua
 	@command -v rex >/dev/null 2>&1 && rex config reload || true
+
+install-aerospace:
+ifdef MACOS
+	$(info installing AeroSpace config)
+	ln -sf "$(CURDIR)/aerospace/aerospace.toml" ~/.aerospace.toml
+	@command -v aerospace >/dev/null 2>&1 && aerospace reload-config || true
+endif
 
 setup-mac: setup-mac-screenshots
 
