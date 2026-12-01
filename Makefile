@@ -8,7 +8,7 @@ ifeq ($(OS),Linux)
 LINUX := true
 endif
 
-install: install-xmonad install-bashrc install-vim install-ideavim install-readline install-tmux
+install: install-xmonad install-bashrc install-vim install-ideavim install-readline install-tmux install-rex
 
 XMONAD_HOME := ~/.config/xmonad
 
@@ -60,6 +60,12 @@ install-tmux:
 	rm -f ~/.config/tmux/tmux.conf
 	mkdir ~/.config/tmux
 	ln -s `pwd`/tmux/tmux.conf ~/.config/tmux/tmux.conf
+
+install-rex:
+	$(info installing rex config)
+	mkdir -p ~/.config/rex
+	ln -sf `pwd`/rex/init.lua ~/.config/rex/init.lua
+	@command -v rex >/dev/null 2>&1 && rex config reload || true
 
 setup-mac: setup-mac-screenshots
 
